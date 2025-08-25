@@ -9,7 +9,7 @@ st.title("🧮 Taylor Polynomial (Symbolic, 1 Variable)")
 
 st.write(
     "Enter a function of one variable **x**, a center **a**, and degree **n**. "
-    "The app shows the full Taylor polynomial (no sigma), and, if a point **x₀** is provided, "
+    "The app shows the full Taylor polynomial, and, if a point **x₀** is provided, "
     "evaluates the polynomial at **x₀** for each degree 1..n along with the exact value f(x₀)."
 )
 
@@ -67,18 +67,14 @@ with st.expander("General Taylor formula (reference)", expanded=False):
     st.latex(r"""\displaystyle T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!} (x-a)^k\quad\text{with}\quad f^{(k)}(a)=\left.\frac{d^k f}{dx^k}\right|_{x=a}""")
     st.write("For your specific inputs, the polynomial below is expanded into full length (no sigma).")
 
-st.subheader("Full Taylor polynomial (no sigma)")
+st.subheader("Full Taylor polynomial")
 st.latex(sp.latex(sp.together(P_n)))
-
-with st.expander("Expanded in powers of x (optional)"):
-    st.latex(sp.latex(sp.expand(P_n)))
 
 # ---- Optional numeric evaluations at x0 for degrees 1..n ----
 if use_x0:
     st.subheader("Evaluation at x₀ for degrees 1..n and exact f(x₀)")
 
     f_x0_exact = sp.simplify(f.subs(x, x0))
-    f_x0_float = sp.N(f_x0_exact)
 
     rows = []
     for m in range(1, n + 1):
@@ -94,8 +90,6 @@ if use_x0:
 
     st.markdown("**Exact f(x₀):**")
     st.latex(sp.latex(f_x0_exact))
-    st.markdown("**Numeric f(x₀):** ")
-    st.write(float(f_x0_float))
 
 with st.expander("Derivatives at a (f^{(k)}(a))"):
     deriv_rows = []
