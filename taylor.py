@@ -84,11 +84,9 @@ if use_x0:
     for m in range(1, n + 1):
         P_m = sp.simplify(sp.Add(*terms[: m + 1]))
         Pm_x0_exact = sp.simplify(P_m.subs(x, x0))
-        Pm_x0_float = sp.N(Pm_x0_exact)
         rows.append({
             "n": m,
-            "T_n(x₀) exact": sp.latex(Pm_x0_exact),
-            "T_n(x₀) numeric": float(Pm_x0_float)
+            "T_n(x₀) exact": sp.latex(Pm_x0_exact)
         })
 
     df = pd.DataFrame(rows)
